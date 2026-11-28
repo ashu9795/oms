@@ -54,6 +54,7 @@ public class Main {
 
         Notifier notifier = new EmailNotifier();
         notifier.send("ashu@mail.com", "Order " + order.getId() + " is " + order.getStatus());
+
     }
 
 }
