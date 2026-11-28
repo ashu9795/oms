@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
 import exception.OutOfStockException;
+import exception.PaymentFailedException;
 import model.Order;
 import model.OrderStatus;
 import model.Product;
@@ -55,15 +56,22 @@ public class Main {
 
         Payment payment = switch (paymentType) {
             case UPI -> new UpiPayment(order.getTotal(), "ashu@upi");
-            case CREDIT_CARD -> new CardPayment(order.getTotal(), "123456789");
+            case CREDIT_CARD -> new CardPayment(order.getTotal(), "129");
             case CASH_ON_DELIVERY -> new CashOnDelivery(order.getTotal());
         };
 
-        if (payment.process()) {
-            payment.printReceipt();
-            order.setStatus(OrderStatus.PAID);
-        } else {
+        try {
+            if (payment.process()) {
+                payment.printReceipt();
+                order.setStatus(OrderStatus.PAID);
+            } else {
+                order.setStatus(OrderStatus.CANCELLED);
+            }
+        } catch (PaymentFailedException e) {
+            System.out.println("Payment failed: " + e.getMessage());
             order.setStatus(OrderStatus.CANCELLED);
+        } finally {
+            System.out.println("Payment attempt finished. Status: " + order.getStatus());
         }
 
         Notifier notifier = new EmailNotifier();

@@ -1,5 +1,7 @@
 package payment;
 
+import exception.PaymentFailedException;
+
 public class CardPayment extends Payment {
 
     private String cardNumber;
@@ -10,7 +12,10 @@ public class CardPayment extends Payment {
     }
 
     @Override
-    public boolean process() {
+    public boolean process() throws PaymentFailedException {
+        if (cardNumber.length() < 8) {
+            throw new PaymentFailedException("Invalid card number");
+        }
         System.out.println("Charging card ending " + cardNumber.substring(cardNumber.length() - 4));
         return true;
     }

@@ -1,5 +1,7 @@
 package payment;
 
+import exception.PaymentFailedException;
+
 public abstract class Payment {
 
     private final double amount;
@@ -8,7 +10,7 @@ public abstract class Payment {
         this.amount = amount;
     }
 
-    public abstract boolean process();
+    public abstract boolean process() throws PaymentFailedException;
 
     public void printReceipt() {
         System.out.println("Paid Rs." + amount + " via " + getClass().getSimpleName());
