@@ -1,5 +1,6 @@
 import java.util.Scanner;
 
+import exception.OutOfStockException;
 import model.Order;
 import model.OrderStatus;
 import model.Product;
@@ -19,10 +20,23 @@ public class Main {
 
         Order order = new Order("Ashutosh");
 
-        order.addItem(laptop);
-        order.addItem(mouse, 2);
+        try {
+            order.addItem(laptop);
+        } catch (OutOfStockException e) {
+            System.out.println("Stock Problem : " + e.getMessage());
+            order.setStatus(OrderStatus.CANCELLED);
+        }
+        try {
+            order.addItem(mouse, 2);
+        } catch (OutOfStockException e) {
+            System.out.println("Stock Problem : " + e.getMessage());
+            order.setStatus(OrderStatus.CANCELLED);
+        } finally {
+            System.out.println("Order attempt finished. Status: " + order.getStatus());
+        }
 
-        System.out.println("Order ID: " + order.getId() + " is total amount: " + order.getTotal());
+        System.out.println("Order ID: " + order.getId() + " is total amount: " +
+                order.getTotal());
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("\nSelect Payment Method:");
@@ -53,7 +67,8 @@ public class Main {
         }
 
         Notifier notifier = new EmailNotifier();
-        notifier.send("ashu@mail.com", "Order " + order.getId() + " is " + order.getStatus());
+        notifier.send("ashu@mail.com", "Order " + order.getId() + " is " +
+                order.getStatus());
 
     }
 

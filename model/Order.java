@@ -3,6 +3,8 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import exception.OutOfStockException;
+
 public class Order {
     private final int id;
     private static int counter = 1000;
@@ -17,12 +19,14 @@ public class Order {
 
     }
 
-    public void addItem(Product product) {
+    public void addItem(Product product) throws OutOfStockException {
+
         addItem(product, 1);
 
     }
 
-    public void addItem(Product product, int quantity) {
+    public void addItem(Product product, int quantity) throws OutOfStockException {
+        product.reduceStock(quantity);
         items.add(new OrderItem(product, quantity));
     }
 

@@ -1,5 +1,7 @@
 package model;
 
+import exception.OutOfStockException;
+
 public class Product {
 
     private final String sku;
@@ -30,7 +32,10 @@ public class Product {
         return stock;
     }
 
-    public void reduceStock(int quantity) {
+    public void reduceStock(int quantity) throws OutOfStockException {
+        if (quantity > stock) {
+            throw new OutOfStockException(sku, stock);
+        }
         stock -= quantity;
     }
 
