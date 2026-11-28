@@ -1,7 +1,12 @@
+import java.util.Scanner;
+
 import model.Order;
 import model.OrderStatus;
 import model.Product;
+import payment.CardPayment;
+import payment.CashOnDelivery;
 import payment.Payment;
+import payment.PaymentType;
 import payment.UpiPayment;
 import service.EmailNotifier;
 import service.Notifier;
@@ -18,10 +23,33 @@ public class Main {
         order.addItem(mouse, 2);
 
         System.out.println("Order ID: " + order.getId() + " is total amount: " + order.getTotal());
-        Payment payment = new UpiPayment(order.getTotal(), "ashu@upi");
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("\nSelect Payment Method:");
+        System.out.println("1. UPI");
+        System.out.println("2. Credit Card");
+        System.out.println("3. Cash on Delivery");
+
+        System.out.print("Enter your choice: ");
+        int choice = scanner.nextInt();
+        PaymentType paymentType = switch (choice) {
+            case 1 -> PaymentType.UPI;
+            case 2 -> PaymentType.CREDIT_CARD;
+            case 3 -> PaymentType.CASH_ON_DELIVERY;
+            default -> throw new IllegalArgumentException("Invalid choice: " + choice);
+        };
+
+        Payment payment = switch (paymentType) {
+            case UPI -> new UpiPayment(order.getTotal(), "ashu@upi");
+            case CREDIT_CARD -> new CardPayment(order.getTotal(), "123456789");
+            case CASH_ON_DELIVERY -> new CashOnDelivery(order.getTotal());
+        };
+
         if (payment.process()) {
             payment.printReceipt();
             order.setStatus(OrderStatus.PAID);
+        } else {
+            order.setStatus(OrderStatus.CANCELLED);
         }
 
         Notifier notifier = new EmailNotifier();
