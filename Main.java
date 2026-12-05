@@ -1,4 +1,7 @@
+import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 import exception.OutOfStockException;
 import exception.PaymentFailedException;
@@ -12,12 +15,14 @@ import payment.PaymentType;
 import payment.UpiPayment;
 import service.EmailNotifier;
 import service.Notifier;
+import service.OrderRegistry;
 
 public class Main {
     public static void main(String[] args) {
 
         Product laptop = new Product("p1", "HP", 200, 1);
         Product mouse = new Product("p2", "Logitech", 20, 1);
+        OrderRegistry registry = new OrderRegistry();
 
         Order order = new Order("Ashutosh");
 
@@ -77,6 +82,23 @@ public class Main {
         Notifier notifier = new EmailNotifier();
         notifier.send("ashu@mail.com", "Order " + order.getId() + " is " +
                 order.getStatus());
+
+        double totalSales = registry.all().stream()
+                .filter(o -> o.getStatus() == OrderStatus.PAID)
+                .mapToDouble(Order::getTotal)
+                .sum();
+
+        Map<OrderStatus, List<Order>> byStatus = registry.all().stream()
+                .collect(Collectors.groupingBy(Order::getStatus));
+
+        Map<OrderStatus, Long> countingByStatus = registry.all().stream()
+                .collect(Collectors.groupingBy(o -> o.getStatus(), Collectors.counting()));
+
+        registry.all().stream()
+                .collect(Collectors.groupingBy(Order::getCustomerName, Collectors.summingDouble(Order::getTotal)))
+                .entrySet().stream()
+                .max(Map.Entry.comparingByValue())
+                .ifPresent(e -> System.out.println("Top customer: " + e.getKey() + " Rs." + e.getValue()));
 
     }
 
