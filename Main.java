@@ -21,10 +21,11 @@ public class Main {
     public static void main(String[] args) {
 
         Product laptop = new Product("p1", "HP", 200, 1);
-        Product mouse = new Product("p2", "Logitech", 20, 1);
+        Product mouse = new Product("p2", "Logit3ech", 20, 1);
         OrderRegistry registry = new OrderRegistry();
 
         Order order = new Order("Ashutosh");
+        registry.save(order);
 
         try {
             order.addItem(laptop);
@@ -61,7 +62,7 @@ public class Main {
 
         Payment payment = switch (paymentType) {
             case UPI -> new UpiPayment(order.getTotal(), "ashu@upi");
-            case CREDIT_CARD -> new CardPayment(order.getTotal(), "129");
+            case CREDIT_CARD -> new CardPayment(order.getTotal(), "122937989494579");
             case CASH_ON_DELIVERY -> new CashOnDelivery(order.getTotal());
         };
 
