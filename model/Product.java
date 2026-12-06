@@ -32,9 +32,12 @@ public class Product {
         return stock;
     }
 
-    public void reduceStock(int quantity) throws OutOfStockException {
-        if (quantity > stock) {
+    public synchronized void reduceStock(int quantity) throws OutOfStockException {
+        if (quantity > stock)
             throw new OutOfStockException(sku, stock);
+        try {
+            Thread.sleep(1);
+        } catch (InterruptedException ignored) {
         }
         stock -= quantity;
     }
