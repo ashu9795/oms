@@ -13,9 +13,11 @@ import payment.CashOnDelivery;
 import payment.Payment;
 import payment.PaymentType;
 import payment.UpiPayment;
+import repository.OrderRepository;
 import service.EmailNotifier;
 import service.Notifier;
 import service.OrderRegistry;
+import repository.InMemoryOrderRepository;
 
 public class Main {
     public static void main(String[] args) {
@@ -23,6 +25,7 @@ public class Main {
         Product laptop = new Product("p1", "HP", 200, 1);
         Product mouse = new Product("p2", "Logit3ech", 20, 1);
         OrderRegistry registry = new OrderRegistry();
+        // OrderRepository repo = new InMemoryOrderRepository();
 
         Order order = new Order("Ashutosh");
         registry.save(order);
