@@ -1,12 +1,12 @@
 package service;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import model.Order;
 
 public class OrderRegistry {
-    public final List<Order> orders = new ArrayList<>();
+    private final List<Order> orders = new CopyOnWriteArrayList<>();
 
     public void save(Order o)
 
