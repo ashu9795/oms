@@ -8,11 +8,11 @@ import model.OrderStatus;
 public interface OrderRepository {
     void save(Order order);
 
-    Optional<Order> findById(int id);
+    Optional<Order> findById(String id);
 
     List<Order> findAll();
 
     List<Order> findByStatus(OrderStatus status);
 
-    void updateStatus(int id, OrderStatus status);
+    void updateStatus(String id, OrderStatus status);
 }

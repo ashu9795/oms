@@ -41,7 +41,7 @@ public class MongoOrderRepository implements OrderRepository {
     }
 
     @Override
-    public Optional<Order> findById(int id) {
+    public Optional<Order> findById(String id) {
         Document doc = orders.find(eq("_id", id)).first();
         return Optional.ofNullable(doc).map(this::toOrder);
     }
@@ -65,7 +65,7 @@ public class MongoOrderRepository implements OrderRepository {
     }
 
     @Override
-    public void updateStatus(int id, OrderStatus status) {
+    public void updateStatus(String id, OrderStatus status) {
         orders.updateOne(eq("_id", id), set("status", status.name()));
     }
 

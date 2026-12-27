@@ -11,7 +11,7 @@ import model.OrderStatus;
 
 public class InMemoryOrderRepository implements OrderRepository {
 
-    private final Map<Integer, Order> orders = new ConcurrentHashMap<>();
+    private final Map<String, Order> orders = new ConcurrentHashMap<>();
 
     @Override
     public void save(Order order) {
@@ -19,7 +19,7 @@ public class InMemoryOrderRepository implements OrderRepository {
     }
 
     @Override
-    public Optional<Order> findById(int id) {
+    public Optional<Order> findById(String id) {
         return Optional.ofNullable(orders.get(id));
     }
 
@@ -36,7 +36,7 @@ public class InMemoryOrderRepository implements OrderRepository {
     }
 
     @Override
-    public void updateStatus(int id, OrderStatus status) {
+    public void updateStatus(String id, OrderStatus status) {
         Order o = orders.get(id);
         if (o != null) {
             o.setStatus(status);
