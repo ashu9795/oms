@@ -13,6 +13,7 @@ import payment.Payment;
 import payment.PaymentType;
 import payment.UpiPayment;
 import repository.InMemoryOrderRepository;
+import repository.MongoOrderRepository;
 import repository.OrderRepository;
 import service.EmailNotifier;
 import service.Notifier;
@@ -20,7 +21,7 @@ import service.Notifier;
 public class Main {
 
     public static void main(String[] args) {
-        OrderRepository repo = new InMemoryOrderRepository();
+        OrderRepository repo = new MongoOrderRepository();
         Notifier notifier = new EmailNotifier();
 
         Product laptop = new Product("p1", "HP", 200, 5);

@@ -19,6 +19,12 @@ public class Order {
 
     }
 
+    public Order(int id, String customerName, OrderStatus status) {
+        this.id = id;
+        this.customerName = customerName;
+        this.status = status;
+    }
+
     public void addItem(Product product) throws OutOfStockException {
 
         addItem(product, 1);
@@ -56,6 +62,10 @@ public class Order {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
+    }
+
+    public void restoreItem(OrderItem item) {
+        items.add(item);
     }
 
 }
