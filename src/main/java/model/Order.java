@@ -2,11 +2,12 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import exception.OutOfStockException;
 
 public class Order {
-    private final int id;
+    private final String id;
     private static int counter = 1000;
     private final String customerName;
     private final List<OrderItem> items = new ArrayList<>();
@@ -14,12 +15,12 @@ public class Order {
 
     public Order(String customerName) {
         this.customerName = customerName;
-        this.id = ++counter;
+        this.id = UUID.randomUUID().toString();
         this.status = OrderStatus.CREATE;
 
     }
 
-    public Order(int id, String customerName, OrderStatus status) {
+    public Order(String id, String customerName, OrderStatus status) {
         this.id = id;
         this.customerName = customerName;
         this.status = status;
@@ -44,7 +45,7 @@ public class Order {
         return total;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 

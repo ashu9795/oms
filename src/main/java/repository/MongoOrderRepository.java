@@ -71,7 +71,7 @@ public class MongoOrderRepository implements OrderRepository {
 
     private Order toOrder(Document doc) {
         Order order = new Order(
-                doc.getInteger("_id"),
+                doc.getString("_id"),
                 doc.getString("customer"),
                 OrderStatus.valueOf(doc.getString("status")));
 
