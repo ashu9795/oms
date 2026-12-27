@@ -8,7 +8,6 @@ import exception.OutOfStockException;
 
 public class Order {
     private final String id;
-    private static int counter = 1000;
     private final String customerName;
     private final List<OrderItem> items = new ArrayList<>();
     private OrderStatus status;
