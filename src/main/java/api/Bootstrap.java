@@ -30,14 +30,12 @@ public class Bootstrap {
         catalog.add(new Product("p1", "Desktop", 200, 3));
         catalog.add(new Product("p2", "PS7", 20, 3));
 
-        // 2. ALL endpoints, in one place
         Router router = new Router()
                 .add("GET", "/products", new ListProductsHandler(catalog))
                 .add("POST", "/orders", new CreateOrderHandler(service, catalog))
                 .add("GET", "/orders", new ListOrdersHandler(repo))
                 .add("GET", "/orders/{id}", new GetOrderHandler(repo));
 
-        // 3. Start the server
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/", router);
         server.setExecutor(Executors.newFixedThreadPool(8));

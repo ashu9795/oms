@@ -3,7 +3,9 @@ package repository;
 import static com.mongodb.client.model.Filters.eq;
 import static com.mongodb.client.model.Updates.set;
 
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,6 +37,7 @@ public class MongoOrderRepository implements OrderRepository {
                 .append("customer", order.getCustomerName())
                 .append("status", order.getStatus().name())
                 .append("total", order.getTotal())
+                .append("time", new Date())
                 .append("items", items);
 
         orders.replaceOne(eq("_id", order.getId()), doc, new ReplaceOptions().upsert(true));
