@@ -12,27 +12,14 @@ import payment.CashOnDelivery;
 import payment.Payment;
 import payment.PaymentType;
 import payment.UpiPayment;
-import repository.MongoOrderRepository;
+
 import repository.OrderRepository;
-import service.EmailNotifier;
+
 import service.Notifier;
 
 public class Main {
-
-    public static void main(String[] args) {
-        OrderRepository repo = new MongoOrderRepository();
-        Notifier notifier = new EmailNotifier();
-
-        Product laptop = new Product("p1", "HP", 200, 5);
-        Product mouse = new Product("p2", "Logitech", 20, 3);
-
-        placeOrder("Ashutosh", laptop, 1, PaymentType.UPI, "ashu@upi", repo, notifier);
-        placeOrder("Rahul", mouse, 2, PaymentType.CREDIT_CARD, "122937989494579", repo, notifier);
-        placeOrder("Neha", mouse, 5, PaymentType.UPI, "neha@upi", repo, notifier); // out of stock
-        placeOrder("Amit", laptop, 1, PaymentType.CREDIT_CARD, "1234", repo, notifier); // bad card
-        placeOrder("Ashutosh", laptop, 2, PaymentType.CASH_ON_DELIVERY, "", repo, notifier);
-
-        printReports(repo);
+    public static void main(String[] args) throws Exception {
+        api.Bootstrap.start(8015);
     }
 
     static Order placeOrder(String customer, Product product, int qty,
