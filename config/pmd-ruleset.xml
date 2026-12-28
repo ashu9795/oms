@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="OMS PMD Rules"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="
+         http://pmd.sourceforge.net/ruleset/2.0.0
+         https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>Code quality rules for OMS</description>
+
+    <!-- Detect unused private methods -->
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod"/>
+
+    <!-- Detect unused private fields -->
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateField"/>
+
+    <!-- Detect unused local variables -->
+    <rule ref="category/java/bestpractices.xml/UnusedLocalVariable"/>
+
+    <!-- Detect unnecessary imports -->
+    <rule ref="category/java/codestyle.xml/UnnecessaryImport"/>
+
+    <!-- Detect assignments whose values are never used -->
+    <rule ref="category/java/bestpractices.xml/UnusedAssignment"/>
+
+</ruleset>
